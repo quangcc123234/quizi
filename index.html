@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <title>Đọc làm chó</title>
+        <meta charset="UTF-8">
+        <style>
+            .body {
+                font-family: 'Times New Roman', Times, serif;
+                background-color: aliceblue;
+            }
+
+            .div {
+                height: 200px;
+                width: 300px;
+                background-color: rgb(0, 157, 255);
+                border-radius: 20px;
+                padding: 10px;
+                margin-bottom: 20px;
+            }
+
+            .ques {
+                font-size: 25px;
+                font-weight: bold;
+            }
+
+            .ans {
+                font-size: 15px;
+                border-radius: 25px;
+                height: 40px;
+                width: 250px;
+            }
+
+            .btn {
+                height: fit-content;
+                width: fit-content;
+                background-color: black;
+                color: white;
+                border-radius: 20px;
+                font-size: 30px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                padding: 10px;
+            }
+
+            .btn:hover {
+                transform: scale(1.05);
+            }
+
+            .btn:active {
+                transform: scale(0.95);
+            }
+
+            .a {
+                display: none;
+            }
+
+            #show-answer:checked ~ form .a {
+                display: block;
+                color: green;
+            }
+            #show-answer:checked ~ form .b {
+                color: green;
+            }
+
+            .ansa {
+                font-size: 15px;
+            }
+            
+        .falling-icon {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    user-select: none;
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const icons = [
+    "⛄","❄","🤍"
+  ];
+
+  function createIcon() {
+    const icon = document.createElement("span");
+    icon.className = "falling-icon";
+    icon.textContent = icons[Math.floor(Math.random() * icons.length)];
+
+    icon.style.left = Math.random() * 100 + "vw";
+    icon.style.fontSize = Math.random() * 25 + 15 + "px";
+    icon.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+    document.body.appendChild(icon);
+
+    setTimeout(() => {
+      icon.remove();
+    }, 7000);
+  }
+
+  // Tạo rất nhiều icon
+  setInterval(() => {
+    for (let i = 0; i < 5; i++) {
+      createIcon();
+    }
+  }, 200);
+</script>
+    </head>
+    <body class="body">
+        <h1 style="width: 562px; margin: auto; font-size: 40px; color: rgb(0, 107, 107);">❄️Em hiểu anh như thế nào?❄️</h1>
+        <iframe name="hidden_iframe" style="display:none;"></iframe>
+        <input type="checkbox" id="show-answer" hidden>
+        <form action="https://formspree.io/f/mjknrqwe" method="POST" enctype="application/x-www-form-urlencoded" target="hidden_iframe">
+        <div class="div" >
+            <p class="ques">Anh họ tên đầy đủ là gì?</p>
+            <input class="ans" type="text" placeholder="👉 Câu trả lời của em là gì" name="1">
+            <span class="a">Nguyễn Đăng Quang</span>
+        </div>
+        <div class="div">
+            <p class="ques">Sinh nhật của anh là ngày tháng năm bao nhiêu?</p>
+            <input type="date" class="ans" name="2">
+            <span class="a">02/06/2010</span>
+        </div>
+        <div class="div">
+            <p class="ques">Anh thích chơi game gì?</p>
+            <input type="text" class="ans" placeholder="👉 Câu trả lời của em là gì" name="3">
+            <span class="a">Liên Minh Huyền Thoại/Valorant</span>
+        </div>
+        <div class="div">
+            <p class="ques">Anh thích ăn cái nào hơn?</p>
+            <label>
+                <input type="radio" name="q1" class="ansa" value="Bánh">
+                Bánh
+            </label><br>
+            <label class="abc">
+                <input type="radio" name="q1" class="ansa b" value="Kẹo">
+                Kẹo
+            </label><br>
+            <label>
+                <input type="radio" name="q1" class="ansa" value="Thịt chó">
+                Thịt chóa:))
+            </label><br>
+        </div>
+        <div class="div">
+            <p class="ques">Anh thích giới tính nào?</p>
+            <label>
+                <input type="radio" name="q2" class="ansa" value="Nam">
+                Nam
+            </label><br>
+            <label class="abc">
+                <input type="radio" name="q2" class="ansa b" value="Nữ">
+                Nữ
+            </label><br>
+        </div>
+        <div class="div">
+            <p class="ques">Anh thích màu gì?</p>
+            <input type="text" placeholder="👉 Câu trả lời của em là gì" class="ans" name="4">
+            <span class="a">Đen</span>
+        </div>
+        <div class="div">
+            <p class="ques">Người anh thích là ai?</p>
+            <input type="text" placeholder="👉 Câu trả lời của em là gì" class="ans" name="5" required>
+            <span class="a">Em</span>
+        </div>
+        <div class="div">
+            <p class="ques">Em có thích anh không?</p>
+            <input class="ans" type="text" placeholder="👉 Câu trả lời của em là gì" name="6" required>
+        </div>
+        <button type="submit" class="btn"
+        onclick="document.getElementById('show-answer').checked = true">
+        Hiện đáp án
+        </button>
+        </form>
+    </body>
+</html>
