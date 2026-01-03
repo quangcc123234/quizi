@@ -84,6 +84,12 @@
       opacity: 0;
     }
   }
+
+  .div2 {
+    font-size: 20px;
+    margin-left: auto;
+    width: 500px;
+  }
 </style>
 
 <script>
@@ -117,10 +123,12 @@
     </head>
     <body class="body">
         <h1 style="width: 562px; margin: auto; font-size: 40px; color: rgb(0, 107, 107);">❄️Em hiểu anh như thế nào?❄️</h1>
+        <div style="display: flex;">
         <iframe name="hidden_iframe" style="display:none;"></iframe>
         <input type="checkbox" id="show-answer" hidden>
         <form action="https://formspree.io/f/mjknrqwe" method="POST" enctype="application/x-www-form-urlencoded" target="hidden_iframe">
-        <div class="div" >
+            <div style="width: 500px;">
+            <div class="div" >
             <p class="ques">Anh họ tên đầy đủ là gì?</p>
             <input class="ans" type="text" placeholder="👉 Câu trả lời của em là gì" name="1">
             <span class="a">Nguyễn Đăng Quang</span>
@@ -180,5 +188,8 @@
         Hiện đáp án
         </button>
         </form>
+        </div>
+        <div class="div2">Hẹp pi niu dia, chúc em thi tốt, làm bài cẩn thận nha. Anh yêu em 💗</div>
+    </div>
     </body>
 </html>
